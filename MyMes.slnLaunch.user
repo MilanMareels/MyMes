@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Start",
+    "Projects": [
+      {
+        "Path": "MyMesApi\\MyMesApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "MyMesWebApp\\MyMesWebApp.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

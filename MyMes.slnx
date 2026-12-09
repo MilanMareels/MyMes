@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MyMesApi/MyMesApi.csproj" />
+  <Project Path="MyMesCore/MyMesCore.csproj" />
+  <Project Path="MyMesInfrastructure/MyMesInfrastructure.csproj" />
+  <Project Path="MyMesWebApp/MyMesWebApp.csproj" />
+</Solution>
