@@ -1,0 +1,11 @@
+services:
+  webapp:
+    build:
+      context: .
+      dockerfile: MyMes.WebApp/Dockerfile
+    container_name: mymes-webapp
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ApiBaseUrl: "${API_BASE_URL}"
+    ports:
+      - "5000:8080"

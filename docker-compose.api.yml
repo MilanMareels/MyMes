@@ -1,0 +1,12 @@
+# Alleen de API
+services:
+  api:
+    build:
+      context: .
+      dockerfile: MyMes.Api/Dockerfile
+    container_name: mymes-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Server=${SQL_SERVER},1433;Database=MyMesDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};MultipleActiveResultSets=true;TrustServerCertificate=True;"
+    ports:
+      - "8080:8080"
