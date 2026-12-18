@@ -1,0 +1,62 @@
+using Microsoft.EntityFrameworkCore;
+using MyMes.Domain.Dtos.Product;
+using MyMes.Domain.Mappings;
+using MyMes.Infrastructure.Context;
+using System.Text.Json;
+
+namespace MyMesBackground.Services
+{
+    public class ExternalMessagesQueService(ILogger<ExternalMessagesQueService> _logger, IServiceScopeFactory _scopeFactory) : BackgroundService
+    {
+        public const string LogColorRed = "\u001b[31m";
+        public const string LogColorGreen = "\u001b[32m";
+        public const string LogColorYelow = "\u001b[33m";
+        public const string LogColorBlue = "\u001b[34m";
+
+        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        {
+            while (!stoppingToken.IsCancellationRequested)
+            {
+                try
+                {
+                    using var scope = _scopeFactory.CreateScope();
+                    var context = scope.ServiceProvider.GetRequiredService<MyMesContext>();
+                    var productMapper = scope.ServiceProvider.GetRequiredService<ProductMapper>();
+
+                    var externalMessagesQueSetting = await context.ExternalMessagesQueSettings.FirstOrDefaultAsync();
+                    var externalMessagesQues = await context.ExternalMessagesQues.Where(x => !x.IsError && !x.IsProcessed).Take(externalMessagesQueSetting.Items).ToListAsync();
+
+                    if (externalMessagesQues.Count == externalMessagesQueSetting.Items)
+                    {
+                        _logger.LogInformation("{Color}External Messages Que Service is running at: {Time}", LogColorBlue, DateTimeOffset.Now);
+                        foreach (var item in externalMessagesQues)
+                        {
+                            var json = JsonSerializer.Deserialize<ProductDto>(item.JSON);
+                            var newProduct = productMapper.ToEntity(json);
+                            item.IsProcessed = true;
+                            await context.Products.AddAsync(newProduct);
+                        }
+                        await context.SaveChangesAsync();
+
+                        _logger.LogInformation("{Color}External Messages Que Service is done at: {Time}", LogColorBlue, DateTimeOffset.Now);
+                    }
+                    else
+                    {
+                        _logger.LogInformation("{Color}No items to procces: {Time}", LogColorRed, DateTimeOffset.Now);
+                    }
+
+                    await Task.Delay(externalMessagesQueSetting.Timer, stoppingToken);
+                }
+                catch(OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error in ExternalMessagesQueService");
+                    await Task.Delay(30000, stoppingToken);
+                }
+            }
+        }
+    }
+}

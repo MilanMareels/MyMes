@@ -1,0 +1,6 @@
+@MyMesApi_HostAddress = http://localhost:5184
+
+GET {{MyMesApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
