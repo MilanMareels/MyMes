@@ -1,0 +1,10 @@
+# Alleen de background service
+services:
+  background:
+    build:
+      context: .
+      dockerfile: Background.Services/Dockerfile
+    container_name: mymes-background
+    environment:
+      DOTNET_ENVIRONMENT: "Development"
+      ConnectionStrings__DefaultConnection: "Server=${SQL_SERVER},1433;Database=MyMesDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};MultipleActiveResultSets=true;TrustServerCertificate=True;"

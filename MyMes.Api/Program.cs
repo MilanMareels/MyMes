@@ -32,6 +32,13 @@ builder.Services.AddSingleton<ProductMapper>();
 
 var app = builder.Build();
 
+// Auto-migreer de database bij elke opstart
+// (geen handmatige 'dotnet ef database update' meer nodig)
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<MyMesContext>();
+    await dbContext.Database.MigrateAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
