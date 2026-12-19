@@ -26,15 +26,18 @@ namespace MyMesBackground.Services
                     var externalMessagesQueSetting = await context.ExternalMessagesQueSettings.FirstOrDefaultAsync();
                     var externalMessagesQues = await context.ExternalMessagesQues.Where(x => !x.IsError && !x.IsProcessed).Take(externalMessagesQueSetting.Items).ToListAsync();
 
-                    if (externalMessagesQues.Count == externalMessagesQueSetting.Items)
+                    if (externalMessagesQues.Count > 0)
                     {
                         _logger.LogInformation("{Color}External Messages Que Service is running at: {Time}", LogColorBlue, DateTimeOffset.Now);
                         foreach (var item in externalMessagesQues)
                         {
-                            var json = JsonSerializer.Deserialize<ProductDto>(item.JSON);
-                            var newProduct = productMapper.ToEntity(json);
-                            item.IsProcessed = true;
-                            await context.Products.AddAsync(newProduct);
+                            if(item.Name == "test")
+                            {
+                                var json = JsonSerializer.Deserialize<ProductDto>(item.JSON);
+                                var newProduct = productMapper.ToEntity(json);
+                                item.IsProcessed = true;
+                                await context.Products.AddAsync(newProduct);
+                            }
                         }
                         await context.SaveChangesAsync();
 

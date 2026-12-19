@@ -6,5 +6,6 @@ namespace MyMes.Infrastructure.Repositorys.Interfaces
     {
         Task<IEnumerable<ExternalMessagesQueSetting>> GetSettings();
         Task AddSettings(ExternalMessagesQueSetting settings);
+        Task CreateMessageQue(ExternalMessagesQue message);
     }
 }

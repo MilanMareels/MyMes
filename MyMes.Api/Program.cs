@@ -31,7 +31,7 @@ builder.Services.AddScoped<IExternalMessagesQueRepository, ExternalMessagesQueRe
 
 // Mappings
 builder.Services.AddSingleton<ProductMapper>();
-builder.Services.AddSingleton<ExternalMessagesQueSettingMapper>();
+builder.Services.AddSingleton<ExternalMessagesQueMapper>();
 
 var app = builder.Build();
 
