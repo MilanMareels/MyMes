@@ -26,14 +26,15 @@ builder.Services.AddDbContext<MyMesContext>(options =>
 // Alles to fix!
 builder.Services.AddScoped<IProductsRepository, ProductsRepository>();
 builder.Services.AddScoped<IProductsService, ProductsService>();
+builder.Services.AddScoped<IExternalMessagesQueService, ExternalMessagesQueService>();
+builder.Services.AddScoped<IExternalMessagesQueRepository, ExternalMessagesQueRepository>();
 
 // Mappings
 builder.Services.AddSingleton<ProductMapper>();
+builder.Services.AddSingleton<ExternalMessagesQueSettingMapper>();
 
 var app = builder.Build();
 
-// Auto-migreer de database bij elke opstart
-// (geen handmatige 'dotnet ef database update' meer nodig)
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<MyMesContext>();

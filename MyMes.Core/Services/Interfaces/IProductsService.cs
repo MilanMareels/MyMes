@@ -1,5 +1,4 @@
 ﻿using MyMes.Domain.Dtos.Product;
-using MyMes.Domain.Product;
 
 namespace MyMes.Core.Services.Interfaces
 {

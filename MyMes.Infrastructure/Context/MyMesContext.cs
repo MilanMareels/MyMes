@@ -20,8 +20,6 @@ namespace MyMes.Infrastructure.Context
         {
             base.OnModelCreating(modelBuilder);
 
-            // Decimalen expliciet precisie/schaal geven (voorkomt de EF Core-waarschuwing
-            // en stille truncatie; komt overeen met decimal(18,2) in de migraties).
             modelBuilder.Entity<Bom>()
                 .Property(b => b.Quantity)
                 .HasPrecision(18, 2);
