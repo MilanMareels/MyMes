@@ -1,11 +1,13 @@
 ﻿using MyMes.Core.Services.Interfaces;
 using MyMes.Domain.Dtos.ExternalMessagesQue;
+using MyMes.Domain.Dtos.Product;
 using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Repositorys.Interfaces;
+using System.Text.Json;
 
 namespace MyMes.Core.Services
 {
-    public class ExternalMessagesQueService(IExternalMessagesQueRepository _repo, ExternalMessagesQueSettingMapper _mapper) : IExternalMessagesQueService
+    public class ExternalMessagesQueService(IExternalMessagesQueRepository _repo, ExternalMessagesQueMapper _mapper) : IExternalMessagesQueService
     {
         public async Task AddSettings(ExternalMessagesQueSettingDto settings)
         {
@@ -17,6 +19,17 @@ namespace MyMes.Core.Services
         {
             var settings = await _repo.GetSettings();
             return _mapper.ToDtos(settings);
+        }
+
+        public async Task CreateProductMessageQue(ProductDto productDto)
+        {
+            ExternalMessagesQueDto newMessage = new ExternalMessagesQueDto
+            {
+                JSON = JsonSerializer.Serialize<ProductDto>(productDto),
+                Name = "test",
+            };
+            var message = _mapper.ToQueEntity(newMessage);
+            await _repo.CreateMessageQue(message);
         }
     }
 }

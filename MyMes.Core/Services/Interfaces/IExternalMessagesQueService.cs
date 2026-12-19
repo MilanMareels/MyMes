@@ -1,4 +1,5 @@
 ﻿using MyMes.Domain.Dtos.ExternalMessagesQue;
+using MyMes.Domain.Dtos.Product;
 
 namespace MyMes.Core.Services.Interfaces
 {
@@ -6,5 +7,6 @@ namespace MyMes.Core.Services.Interfaces
     {
         Task<IEnumerable<ExternalMessagesQueSettingDto>> GetSettings();
         Task AddSettings(ExternalMessagesQueSettingDto settings);
+        Task CreateProductMessageQue(ProductDto productDto);
     }
 }
