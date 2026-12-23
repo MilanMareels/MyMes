@@ -14,5 +14,6 @@ namespace MyMes.Domain.Mappings
 
         public partial ExternalMessagesQueDto ToQueDto(ExternalMessagesQue.ExternalMessagesQue setting);
         public partial ExternalMessagesQue.ExternalMessagesQue ToQueEntity(ExternalMessagesQueDto setting);
+        public partial IEnumerable<ExternalMessagesQueDto> ToExternalMessagesQueDtos(IEnumerable<ExternalMessagesQue.ExternalMessagesQue> query);
     }
 }

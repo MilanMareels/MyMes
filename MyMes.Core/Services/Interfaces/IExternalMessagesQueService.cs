@@ -8,5 +8,7 @@ namespace MyMes.Core.Services.Interfaces
         Task<IEnumerable<ExternalMessagesQueSettingDto>> GetSettings();
         Task AddSettings(ExternalMessagesQueSettingDto settings);
         Task CreateProductMessageQue(ProductDto productDto);
+
+        Task<IEnumerable<ExternalMessagesQueDto>> GetMessages();
     }
 }

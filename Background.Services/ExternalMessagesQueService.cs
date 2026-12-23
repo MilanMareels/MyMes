@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MyMes.Domain.Dtos.Product;
+using MyMes.Domain.ExternalMessagesQue;
 using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Context;
 using System.Text.Json;
@@ -35,6 +36,7 @@ namespace MyMesBackground.Services
                             {
                                 var json = JsonSerializer.Deserialize<ProductDto>(item.JSON);
                                 var newProduct = productMapper.ToEntity(json);
+                                item.ExternalMessagesQueStatus = ExternalMessagesQueStatuses.PROCESSED;
                                 item.IsProcessed = true;
                                 await context.Products.AddAsync(newProduct);
                             }
