@@ -11,7 +11,6 @@ builder.Logging.AddConsole();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// HTTP-client naar de API (Base URL via config; in Docker: http://api:8080)
 builder.Services.AddHttpClient("api", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"] ?? "http://localhost:8080");
