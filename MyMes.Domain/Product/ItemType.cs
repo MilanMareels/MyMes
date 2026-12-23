@@ -1,7 +1,15 @@
-﻿namespace MyMes.Domain.Product
+﻿using System.ComponentModel;
+using System.Text.Json.Serialization;
+
+namespace MyMes.Domain.Product
 {
     public enum ItemType
     {
-        RAW_MATERIAL, INTERMEDIATE, SALES_UNIT
+        [JsonStringEnumMemberName("Raw Material")]
+        RAW_MATERIAL,
+        [JsonStringEnumMemberName("Intermediate")]
+        INTERMEDIATE,
+        [JsonStringEnumMemberName("Sales Unit")]
+        SALES_UNIT
     }
 }

@@ -1,7 +1,8 @@
 using MyMes.Domain.Dtos.Product;
+using MyMes.Domain.Product;
 using Riok.Mapperly.Abstractions;
-using ProductEntity = MyMes.Domain.Product.Product;
 using BomEntity = MyMes.Domain.Product.Bom;
+using ProductEntity = MyMes.Domain.Product.Product;
 
 namespace MyMes.Domain.Mappings
 {
