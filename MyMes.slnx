@@ -4,5 +4,6 @@
   <Project Path="MyMes.Api/MyMes.Api.csproj" />
   <Project Path="MyMes.Core/MyMes.Core.csproj" />
   <Project Path="MyMes.Infrastructure/MyMes.Infrastructure.csproj" />
+  <Project Path="MyMes.Tests/MyMes.Tests.csproj" Id="53767ec0-c2e2-4ae0-bc91-a0ffcb3f4605" />
   <Project Path="MyMes.WebApp/MyMes.WebApp.csproj" />
 </Solution>
