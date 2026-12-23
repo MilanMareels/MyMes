@@ -1,6 +1,7 @@
 ﻿using MyMes.Core.Services.Interfaces;
 using MyMes.Domain.Dtos.ExternalMessagesQue;
 using MyMes.Domain.Dtos.Product;
+using MyMes.Domain.ExternalMessagesQue;
 using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Repositorys.Interfaces;
 using System.Text.Json;
@@ -30,6 +31,12 @@ namespace MyMes.Core.Services
             };
             var message = _mapper.ToQueEntity(newMessage);
             await _repo.CreateMessageQue(message);
+        }
+
+        public async Task<IEnumerable<ExternalMessagesQueDto>> GetMessages()
+        {
+            var messages = await _repo.GetMessages();
+            return _mapper.ToExternalMessagesQueDtos(messages);
         }
     }
 }

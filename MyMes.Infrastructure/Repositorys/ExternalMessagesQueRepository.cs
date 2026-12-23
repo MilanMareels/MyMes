@@ -1,7 +1,7 @@
 ﻿using MyMes.Domain.ExternalMessagesQue;
 using MyMes.Infrastructure.Context;
 using MyMes.Infrastructure.Repositorys.Interfaces;
-using Microsoft.EntityFrameworkCore;using MyMes.Domain.Product;
+using Microsoft.EntityFrameworkCore;
 
 namespace MyMes.Infrastructure.Repositorys
 {
@@ -22,6 +22,11 @@ namespace MyMes.Infrastructure.Repositorys
         {
             await _context.ExternalMessagesQues.AddAsync(message);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<IEnumerable<ExternalMessagesQue>> GetMessages()
+        {
+            return await _context.ExternalMessagesQues.ToListAsync();
         }
     }
 }

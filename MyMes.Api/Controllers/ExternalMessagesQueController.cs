@@ -8,18 +8,25 @@ namespace MyMes.Api.Controllers
     [ApiController]
     public class ExternalMessagesQueController(IExternalMessagesQueService _service) : ControllerBase
     {
-        [HttpGet]
+        [HttpGet("settings")]
         public async Task<IActionResult> GetSettings()
         {
             var settings = await _service.GetSettings();
             return Ok(settings);
         }
 
-        [HttpPost]
+        [HttpPost("settings")]
         public async Task<IActionResult> CreateSettings([FromBody] ExternalMessagesQueSettingDto settings)
         {
             await _service.AddSettings(settings);
             return Created();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetMessages()
+        {
+            var messages = await _service.GetMessages();
+            return Ok(messages);
         }
     }
 }
