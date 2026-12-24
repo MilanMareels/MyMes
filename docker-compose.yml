@@ -13,7 +13,7 @@ services:
   background:
     build:
       context: .
-      dockerfile: Background.Services/Dockerfile
+      dockerfile: MyMes.BackgroundServices/Dockerfile
     container_name: mymes-background
     environment:
       DOTNET_ENVIRONMENT: "Development"

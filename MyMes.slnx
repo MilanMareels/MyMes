@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Background.Services/MyMesBackground.Services.csproj" Id="b7d654b3-b56b-40c9-a433-470041298e60" />
+  <Project Path="MyMes.BackgroundServices/MyMesBackground.Services.csproj" Id="b7d654b3-b56b-40c9-a433-470041298e60" />
   <Project Path="MyMes.Domain/MyMes.Domain.csproj" Id="fe799917-9a3d-41a4-8e8e-3f93bc4c3c2f" />
   <Project Path="MyMes.Api/MyMes.Api.csproj" />
   <Project Path="MyMes.Core/MyMes.Core.csproj" />

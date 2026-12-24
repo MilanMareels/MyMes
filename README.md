@@ -10,7 +10,7 @@ MES-systeem met een Web API, een WebApp (Blazor Server) en een background servic
 | `MyMes.Infrastructure` | EF Core: DbContext, repositories, migrations |
 | `MyMes.Core` | Business logic (services) |
 | `MyMes.Api` | Web API |
-| `Background.Services` | Background worker (verwerkt de `ExternalMessagesQues`) |
+| `MyMes.BackgroundServices` | Background worker (verwerkt de `ExternalMessagesQues`) |
 | `MyMes.WebApp` | Blazor Server webapplicatie |
 
 ## Architectuur (afhankelijkheden)
@@ -20,7 +20,7 @@ MyMes.Domain          ← de basis (entities + DTO's + mapper)
       ↑
 MyMes.Infrastructure  ←→  MyMes.Core  ←  MyMes.Api
       ↑                        ↑
-Background.Services       (Core gebruikt Domain + Infrastructure)
+MyMes.BackgroundServices       (Core gebruikt Domain + Infrastructure)
 MyMes.WebApp  →  MyMes.Domain
 ```
 
@@ -28,7 +28,7 @@ MyMes.WebApp  →  MyMes.Domain
 - `MyMes.Infrastructure` → `Domain`
 - `MyMes.Core` → `Domain` + `Infrastructure`
 - `MyMes.Api` → `Domain` + `Core` + `Infrastructure`
-- `Background.Services` → `Domain` + `Infrastructure`
+- `MyMes.BackgroundServices` → `Domain` + `Infrastructure`
 - `MyMes.WebApp` → `Domain`
 
 ## Vereisten
