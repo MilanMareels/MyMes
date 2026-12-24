@@ -4,14 +4,14 @@ MES-systeem met een Web API, een WebApp (Blazor Server) en een background servic
 
 ## Projecten
 
-| Project | Omschrijving |
-|---|---|
-| `MyMes.Domain` | Centraal: entities, DTO's en de mapper (geen duplicaten) |
-| `MyMes.Infrastructure` | EF Core: DbContext, repositories, migrations |
-| `MyMes.Core` | Business logic (services) |
-| `MyMes.Api` | Web API |
-| `MyMes.BackgroundServices` | Background worker (verwerkt de `ExternalMessagesQues`) |
-| `MyMes.WebApp` | Blazor Server webapplicatie |
+| Project                    | Omschrijving                                             |
+| -------------------------- | -------------------------------------------------------- |
+| `MyMes.Domain`             | Centraal: entities, DTO's en de mapper (geen duplicaten) |
+| `MyMes.Infrastructure`     | EF Core: DbContext, repositories, migrations             |
+| `MyMes.Core`               | Business logic (services)                                |
+| `MyMes.Api`                | Web API                                                  |
+| `MyMes.BackgroundServices` | Background worker (verwerkt de `ExternalMessagesQues`)   |
+| `MyMes.WebApp`             | Blazor Server webapplicatie                              |
 
 ## Architectuur (afhankelijkheden)
 
@@ -48,7 +48,7 @@ MyMes.WebApp  →  MyMes.Domain
 
 1. Start SQL Server:
    ```powershell
-   docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Dikkie_12!@" -p 1433:1433 --name mymes-sql -d mcr.microsoft.com/mssql/server:2022-latest
+   docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Wachtwoord12" -p 1433:1433 --name mymes-sql -d mcr.microsoft.com/mssql/server:2022-latest
    ```
 2. Start de API / background / webapp vanuit Visual Studio of met `dotnet run`.
 
@@ -62,18 +62,18 @@ MyMes.WebApp  →  MyMes.Domain
 
 ## Docker (per service)
 
-| Bestand | Wat het draait |
-|---|---|
-| `docker-compose.yml` | alles samen (api + background + webapp) |
-| `docker-compose.api.yml` | alleen de API |
-| `docker-compose.background.yml` | alleen de background service |
-| `docker-compose.web.yml` | alleen de WebApp |
+| Bestand                         | Wat het draait                          |
+| ------------------------------- | --------------------------------------- |
+| `docker-compose.yml`            | alles samen (api + background + webapp) |
+| `docker-compose.api.yml`        | alleen de API                           |
+| `docker-compose.background.yml` | alleen de background service            |
+| `docker-compose.web.yml`        | alleen de WebApp                        |
 
 ### `.env` (pas hier per omgeving aan)
 
 ```env
 SQL_SERVER=host.docker.internal      # lokaal: host.docker.internal, deploy: IP van de SQL-server
-MSSQL_SA_PASSWORD=Dikkie_12!@        # SQL wachtwoord
+MSSQL_SA_PASSWORD=Wachtwoord12       # SQL wachtwoord
 API_BASE_URL=http://api:8080         # lokaal; deploy: http://<IP-van-de-API>:8080
 ```
 
@@ -91,11 +91,11 @@ docker compose -f docker-compose.web.yml up -d --build
 
 ## Poorten
 
-| Service | URL |
-|---|---|
-| API | http://localhost:8080 (Swagger: http://localhost:8080/swagger) |
-| WebApp | http://localhost:5000 |
-| SQL Server | localhost:1433 |
+| Service    | URL                                                            |
+| ---------- | -------------------------------------------------------------- |
+| API        | http://localhost:8080 (Swagger: http://localhost:8080/swagger) |
+| WebApp     | http://localhost:5000                                          |
+| SQL Server | localhost:1433                                                 |
 
 ## Seed-data
 

@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Context;
 
-namespace MyMesBackground.Services
+namespace MyMes.BackgroundServices
 {
     public class Program
     {

@@ -7,7 +7,7 @@
       },
       "distributionName": ""
     },
-    "MyMesBackground.Services": {
+    "MyMes.BackgroundServices": {
       "commandName": "Project",
       "environmentVariables": {
         "DOTNET_ENVIRONMENT": "Development"

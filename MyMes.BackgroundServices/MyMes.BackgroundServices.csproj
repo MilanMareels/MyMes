@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dotnet-MyMesBackgroundServices-53df31f6-6fd5-4f2a-afed-10b728fc2302</UserSecretsId>
+    <UserSecretsId>dotnet-MyMes.BackgroundServices-53df31f6-6fd5-4f2a-afed-10b728fc2302</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

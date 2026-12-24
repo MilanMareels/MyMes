@@ -5,7 +5,7 @@ using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Context;
 using System.Text.Json;
 
-namespace MyMesBackground.Services
+namespace MyMes.BackgroundServices
 {
     public class ExternalMessagesQueService(ILogger<ExternalMessagesQueService> _logger, IServiceScopeFactory _scopeFactory) : BackgroundService
     {
