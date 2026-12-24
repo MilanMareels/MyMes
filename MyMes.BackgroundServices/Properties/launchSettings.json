@@ -1,12 +1,5 @@
 {
   "profiles": {
-    "WSL": {
-      "commandName": "WSL2",
-      "environmentVariables": {
-        "DOTNET_ENVIRONMENT": "Development"
-      },
-      "distributionName": ""
-    },
     "MyMes.BackgroundServices": {
       "commandName": "Project",
       "environmentVariables": {
