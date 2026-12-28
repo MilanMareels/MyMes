@@ -1,11 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using MyMes.BackgroundServices.Helpers;
 using MyMes.Domain.Dtos.Product;
 using MyMes.Domain.ExternalMessagesQue;
 using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Context;
 using System.Text.Json;
 
-namespace MyMes.BackgroundServices
+namespace MyMes.BackgroundServices.Services
 {
     public class ExternalMessagesQueService(ILogger<ExternalMessagesQueService> _logger, IServiceScopeFactory _scopeFactory) : BackgroundService
     {
@@ -13,6 +14,8 @@ namespace MyMes.BackgroundServices
         public const string LogColorGreen = "\u001b[32m";
         public const string LogColorYelow = "\u001b[33m";
         public const string LogColorBlue = "\u001b[34m";
+
+        public const string ProductMessageName = "product";
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
@@ -32,13 +35,17 @@ namespace MyMes.BackgroundServices
                         _logger.LogInformation("{Color}External Messages Que Service is running at: {Time}", LogColorBlue, DateTimeOffset.Now);
                         foreach (var item in externalMessagesQues)
                         {
-                            if(item.Name == "test")
+                            var json = JsonSerializer.Deserialize<object>(item.JSON);
+                            switch (item.Name)
                             {
-                                var json = JsonSerializer.Deserialize<ProductDto>(item.JSON);
-                                var newProduct = productMapper.ToEntity(json);
-                                item.ExternalMessagesQueStatus = ExternalMessagesQueStatuses.PROCESSED;
-                                item.IsProcessed = true;
-                                await context.Products.AddAsync(newProduct);
+                                case ProductMessageName: 
+                                    var newProduct = productMapper.ToEntity(json as ProductDto);
+                                    item.ExternalMessagesQueStatus = ExternalMessagesQueStatuses.PROCESSED;
+                                    item.IsProcessed = true;
+                                    await context.Products.AddAsync(newProduct);
+                                    break;
+                                default:
+                                    break;
                             }
                         }
                         await context.SaveChangesAsync();
