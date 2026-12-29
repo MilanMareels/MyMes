@@ -30,6 +30,7 @@ namespace MyMes.BackgroundServices.Services
 
                     var externalMessagesQueSetting = await context.ExternalMessagesQueSettings.FirstOrDefaultAsync();
                     var externalMessagesQues = await context.ExternalMessagesQues.Where(x => !x.IsError && !x.IsProcessed).Take(externalMessagesQueSetting.Items).ToListAsync();
+                    var externalMessagesQueCount = externalMessagesQues.Count;
 
                     if (externalMessagesQues.Count > 0)
                     {
@@ -41,7 +42,7 @@ namespace MyMes.BackgroundServices.Services
                             {
                                 case ProductMessageName:
                                     string sku = await ProductMessageMapper.Map(item, context, productMapper);
-                                    _logger.LogInformation("{Color}Product: {sku} added from MessageQue to Product table", LogColorGreen, sku);
+                                    _logger.LogInformation("{Color}Product: {sku} added from MessageQue to Product table at: {Time}", LogColorGreen, sku, DateTimeOffset.Now);
                                     Console.ResetColor();
                                     break;
                                 default:
@@ -50,7 +51,7 @@ namespace MyMes.BackgroundServices.Services
                         }
                         await context.SaveChangesAsync();
 
-                        _logger.LogInformation("{Color}External Messages Que Service is done at: {Time}", LogColorBlue, DateTimeOffset.Now);
+                        _logger.LogInformation("{Color}External Messages Que Service processed {itemCount} items at: {Time}", LogColorBlue, externalMessagesQueCount, DateTimeOffset.Now);
                         Console.ResetColor();
                     }
                     else
