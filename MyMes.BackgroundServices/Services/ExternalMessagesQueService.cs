@@ -34,13 +34,15 @@ namespace MyMes.BackgroundServices.Services
                     if (externalMessagesQues.Count > 0)
                     {
                         _logger.LogInformation("{Color}External Messages Que Service is running at: {Time}", LogColorBlue, DateTimeOffset.Now);
+                        Console.ResetColor();
                         foreach (var item in externalMessagesQues)
                         {
                             switch (item.Name)
                             {
                                 case ProductMessageName:
                                     string sku = await ProductMessageMapper.Map(item, context, productMapper);
-                                    _logger.LogInformation("Product: {sku} added from MessageQue to Product table", sku);
+                                    _logger.LogInformation("{Color}Product: {sku} added from MessageQue to Product table", LogColorGreen, sku);
+                                    Console.ResetColor();
                                     break;
                                 default:
                                     break;
@@ -49,6 +51,7 @@ namespace MyMes.BackgroundServices.Services
                         await context.SaveChangesAsync();
 
                         _logger.LogInformation("{Color}External Messages Que Service is done at: {Time}", LogColorBlue, DateTimeOffset.Now);
+                        Console.ResetColor();
                     }
                     else
                     {
