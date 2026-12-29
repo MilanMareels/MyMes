@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MyMes.BackgroundServices.Helpers;
+using MyMes.BackgroundServices.Mappers.Product;
 using MyMes.Domain.Dtos.Product;
 using MyMes.Domain.ExternalMessagesQue;
 using MyMes.Domain.Mappings;
@@ -38,10 +39,8 @@ namespace MyMes.BackgroundServices.Services
                             switch (item.Name)
                             {
                                 case ProductMessageName:
-                                    var newProduct = productMapper.ToEntity(JsonSerializer.Deserialize<ProductDto>(item.JSON));
-                                    item.ExternalMessagesQueStatus = ExternalMessagesQueStatuses.PROCESSED;
-                                    item.IsProcessed = true;
-                                    await context.Products.AddAsync(newProduct);
+                                    string sku = await ProductMessageMapper.Map(item, context, productMapper);
+                                    _logger.LogInformation("Product: {sku} added from MessageQue to Product table", sku);
                                     break;
                                 default:
                                     break;
