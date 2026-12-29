@@ -1,0 +1,64 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MyMes.Api",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-api",
+      "program": "${workspaceFolder}/MyMes.Api/bin/Debug/net10.0/MyMes.Api.dll",
+      "cwd": "${workspaceFolder}/MyMes.Api",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/swagger"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5184"
+      }
+    },
+    {
+      "name": "MyMes.WebApp",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-webapp",
+      "program": "${workspaceFolder}/MyMes.WebApp/bin/Debug/net10.0/MyMes.WebApp.dll",
+      "cwd": "${workspaceFolder}/MyMes.WebApp",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5077",
+        "ApiBaseUrl": "http://localhost:5184"
+      }
+    },
+    {
+      "name": "MyMes.BackgroundServices",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-background",
+      "program": "${workspaceFolder}/MyMes.BackgroundServices/bin/Debug/net10.0/MyMes.BackgroundServices.dll",
+      "cwd": "${workspaceFolder}/MyMes.BackgroundServices",
+      "stopAtEntry": false,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "MyMes (alles: API + Background + WebApp)",
+      "configurations": [
+        "MyMes.Api",
+        "MyMes.BackgroundServices",
+        "MyMes.WebApp"
+      ],
+      "stopAll": true
+    }
+  ]
+}
