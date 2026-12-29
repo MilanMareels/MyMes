@@ -56,6 +56,7 @@ namespace MyMes.BackgroundServices.Services
                     else
                     {
                         _logger.LogInformation("{Color}No items to procces: {Time}", LogColorRed, DateTimeOffset.Now);
+                        Console.ResetColor();
                     }
 
                     await Task.Delay(externalMessagesQueSetting.Timer, stoppingToken);
