@@ -1,11 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using MyMes.BackgroundServices.Helpers;
 using MyMes.BackgroundServices.Mappers.Product;
-using MyMes.Domain.Dtos.Product;
-using MyMes.Domain.ExternalMessagesQue;
 using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Context;
-using System.Text.Json;
 
 namespace MyMes.BackgroundServices.Services
 {
