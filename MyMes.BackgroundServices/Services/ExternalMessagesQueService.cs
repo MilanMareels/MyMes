@@ -35,11 +35,10 @@ namespace MyMes.BackgroundServices.Services
                         _logger.LogInformation("{Color}External Messages Que Service is running at: {Time}", LogColorBlue, DateTimeOffset.Now);
                         foreach (var item in externalMessagesQues)
                         {
-                            var json = JsonSerializer.Deserialize<object>(item.JSON);
                             switch (item.Name)
                             {
-                                case ProductMessageName: 
-                                    var newProduct = productMapper.ToEntity(json as ProductDto);
+                                case ProductMessageName:
+                                    var newProduct = productMapper.ToEntity(JsonSerializer.Deserialize<ProductDto>(item.JSON));
                                     item.ExternalMessagesQueStatus = ExternalMessagesQueStatuses.PROCESSED;
                                     item.IsProcessed = true;
                                     await context.Products.AddAsync(newProduct);
@@ -59,7 +58,7 @@ namespace MyMes.BackgroundServices.Services
 
                     await Task.Delay(externalMessagesQueSetting.Timer, stoppingToken);
                 }
-                catch(OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
                 {
                     break;
                 }
