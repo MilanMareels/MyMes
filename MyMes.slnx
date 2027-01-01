@@ -4,6 +4,9 @@
   <Project Path="MyMes.BackgroundServices/MyMes.BackgroundServices.csproj" Id="b7d654b3-b56b-40c9-a433-470041298e60" />
   <Project Path="MyMes.Core/MyMes.Core.csproj" />
   <Project Path="MyMes.Infrastructure/MyMes.Infrastructure.csproj" />
+  <Project Path="MyMes.Manager/MyMes.Manager.csproj" Id="04f50fdb-9f6a-4f3f-be26-4df15fc66b0b">
+    <Deploy Solution="Debug|*" />
+  </Project>
   <Project Path="MyMes.Tests/MyMes.Tests.csproj" Id="53767ec0-c2e2-4ae0-bc91-a0ffcb3f4605" />
   <Project Path="MyMes.WebApp/MyMes.WebApp.csproj" />
 </Solution>
