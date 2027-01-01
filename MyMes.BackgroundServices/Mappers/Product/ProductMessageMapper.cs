@@ -15,6 +15,8 @@ public static class ProductMessageMapper
         item.IsProcessed = true;
         await context.Products.AddAsync(newProduct);
 
+        await context.SaveChangesAsync();
+
         return newProduct.Sku;
     }
 }

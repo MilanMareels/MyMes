@@ -45,7 +45,6 @@ namespace MyMes.BackgroundServices.Services
                                     break;
                             }
                         }
-                        await context.SaveChangesAsync();
 
                         _logger.LogInformation("{Color}External Messages Que Service processed {itemCount} items at: {Time}", LogColorBlue, externalMessagesQueCount, DateTimeOffset.Now);
                         Console.ResetColor();
