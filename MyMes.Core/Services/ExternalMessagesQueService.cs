@@ -10,6 +10,7 @@ namespace MyMes.Core.Services
 {
     public class ExternalMessagesQueService(IExternalMessagesQueRepository _repo, ExternalMessagesQueMapper _mapper) : IExternalMessagesQueService
     {
+        public const string ProductMessageName = "product";
         public async Task AddSettings(ExternalMessagesQueSettingDto settings)
         {
             var newSettings = _mapper.ToEntity(settings);
@@ -27,7 +28,7 @@ namespace MyMes.Core.Services
             ExternalMessagesQueDto newMessage = new ExternalMessagesQueDto
             {
                 JSON = JsonSerializer.Serialize<ProductDto>(productDto),
-                Name = "test",
+                Name = ProductMessageName,
             };
             var message = _mapper.ToQueEntity(newMessage);
             await _repo.CreateMessageQue(message);

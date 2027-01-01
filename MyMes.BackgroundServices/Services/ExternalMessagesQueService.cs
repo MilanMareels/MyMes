@@ -1,11 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using MyMes.Domain.Dtos.Product;
-using MyMes.Domain.ExternalMessagesQue;
+using MyMes.BackgroundServices.Mappers.Product;
 using MyMes.Domain.Mappings;
 using MyMes.Infrastructure.Context;
-using System.Text.Json;
 
-namespace MyMes.BackgroundServices
+namespace MyMes.BackgroundServices.Services
 {
     public class ExternalMessagesQueService(ILogger<ExternalMessagesQueService> _logger, IServiceScopeFactory _scopeFactory) : BackgroundService
     {
@@ -13,6 +11,8 @@ namespace MyMes.BackgroundServices
         public const string LogColorGreen = "\u001b[32m";
         public const string LogColorYelow = "\u001b[33m";
         public const string LogColorBlue = "\u001b[34m";
+
+        public const string ProductMessageName = "product";
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
@@ -26,33 +26,38 @@ namespace MyMes.BackgroundServices
 
                     var externalMessagesQueSetting = await context.ExternalMessagesQueSettings.FirstOrDefaultAsync();
                     var externalMessagesQues = await context.ExternalMessagesQues.Where(x => !x.IsError && !x.IsProcessed).Take(externalMessagesQueSetting.Items).ToListAsync();
+                    var externalMessagesQueCount = externalMessagesQues.Count;
 
                     if (externalMessagesQues.Count > 0)
                     {
                         _logger.LogInformation("{Color}External Messages Que Service is running at: {Time}", LogColorBlue, DateTimeOffset.Now);
+                        Console.ResetColor();
                         foreach (var item in externalMessagesQues)
                         {
-                            if(item.Name == "test")
+                            switch (item.Name)
                             {
-                                var json = JsonSerializer.Deserialize<ProductDto>(item.JSON);
-                                var newProduct = productMapper.ToEntity(json);
-                                item.ExternalMessagesQueStatus = ExternalMessagesQueStatuses.PROCESSED;
-                                item.IsProcessed = true;
-                                await context.Products.AddAsync(newProduct);
+                                case ProductMessageName:
+                                    string sku = await ProductMessageMapper.Map(item, context, productMapper);
+                                    _logger.LogInformation("{Color}Product: {sku} added from MessageQue to Product table at: {Time}", LogColorGreen, sku, DateTimeOffset.Now);
+                                    Console.ResetColor();
+                                    break;
+                                default:
+                                    break;
                             }
                         }
-                        await context.SaveChangesAsync();
 
-                        _logger.LogInformation("{Color}External Messages Que Service is done at: {Time}", LogColorBlue, DateTimeOffset.Now);
+                        _logger.LogInformation("{Color}External Messages Que Service processed {itemCount} items at: {Time}", LogColorBlue, externalMessagesQueCount, DateTimeOffset.Now);
+                        Console.ResetColor();
                     }
                     else
                     {
                         _logger.LogInformation("{Color}No items to procces: {Time}", LogColorRed, DateTimeOffset.Now);
+                        Console.ResetColor();
                     }
 
                     await Task.Delay(externalMessagesQueSetting.Timer, stoppingToken);
                 }
-                catch(OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
                 {
                     break;
                 }
