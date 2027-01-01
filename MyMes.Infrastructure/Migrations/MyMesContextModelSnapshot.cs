@@ -90,6 +90,7 @@ namespace MyMes.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Sequence")
@@ -111,6 +112,7 @@ namespace MyMes.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("GrossWeightKg")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("InitsPerPackage")
@@ -189,6 +191,72 @@ namespace MyMes.Infrastructure.Migrations
                     b.ToTable("Versions");
                 });
 
+            modelBuilder.Entity("MyMes.Domain.WMS.Container", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsBlocked")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("StockId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StockId");
+
+                    b.ToTable("Containers");
+                });
+
+            modelBuilder.Entity("MyMes.Domain.WMS.Lot", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid?>("ContainerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MeasureType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContainerId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Lots");
+                });
+
+            modelBuilder.Entity("MyMes.Domain.WMS.Stock", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Stocks");
+                });
+
             modelBuilder.Entity("MyMes.Domain.Product.Bom", b =>
                 {
                     b.HasOne("MyMes.Domain.Product.Product", "ComponentProduct")
@@ -227,9 +295,41 @@ namespace MyMes.Infrastructure.Migrations
                     b.Navigation("Version");
                 });
 
+            modelBuilder.Entity("MyMes.Domain.WMS.Container", b =>
+                {
+                    b.HasOne("MyMes.Domain.WMS.Stock", null)
+                        .WithMany("Containers")
+                        .HasForeignKey("StockId");
+                });
+
+            modelBuilder.Entity("MyMes.Domain.WMS.Lot", b =>
+                {
+                    b.HasOne("MyMes.Domain.WMS.Container", null)
+                        .WithMany("Lots")
+                        .HasForeignKey("ContainerId");
+
+                    b.HasOne("MyMes.Domain.Product.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("MyMes.Domain.Product.Product", b =>
                 {
                     b.Navigation("Bom");
+                });
+
+            modelBuilder.Entity("MyMes.Domain.WMS.Container", b =>
+                {
+                    b.Navigation("Lots");
+                });
+
+            modelBuilder.Entity("MyMes.Domain.WMS.Stock", b =>
+                {
+                    b.Navigation("Containers");
                 });
 #pragma warning restore 612, 618
         }

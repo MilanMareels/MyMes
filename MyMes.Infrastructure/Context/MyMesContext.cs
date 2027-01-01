@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyMes.Domain.ExternalMessagesQue;
 using MyMes.Domain.Product;
+using MyMes.Domain.WMS;
 using Version = MyMes.Domain.Product.Version;
 
 namespace MyMes.Infrastructure.Context
@@ -15,6 +16,9 @@ namespace MyMes.Infrastructure.Context
         public DbSet<Packaging> Packagings { get; set; }
         public DbSet<ExternalMessagesQue> ExternalMessagesQues { get; set; }
         public DbSet<ExternalMessagesQueSetting> ExternalMessagesQueSettings { get; set; }
+        public DbSet<Stock> Stocks { get; set; }
+        public DbSet<Container> Containers { get; set; }
+        public DbSet<Lot> Lots { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
